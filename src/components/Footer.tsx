@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Mail, Phone, Instagram, Facebook, Send, MessageSquare, ShieldCheck } from 'lucide-react';
+import { MapPin, Mail, Phone, Instagram, Facebook, Send, MessageSquare, ShieldCheck, Shield } from 'lucide-react';
 
 interface FooterProps {
   onNavigate?: (tab: string) => void;
@@ -7,7 +7,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
-    <footer className="bg-[#120E0C] text-amber-50 border-t border-[#D4AF37]/30 pt-16 pb-12">
+    <footer className="bg-[#0D0A08] text-amber-50 border-t border-[#D4AF37]/30 pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Top Grid */}
@@ -15,15 +15,20 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           
           {/* Brand Identity */}
           <div className="space-y-4">
-            <div className="flex flex-col items-start select-none">
-              <div className="flex items-center gap-2">
-                <span className="font-serif text-2xl font-bold tracking-wider text-white">YARED</span>
-                <span className="text-[#D4AF37] font-serif text-lg">❖</span>
-                <span className="font-serif text-2xl font-bold tracking-wider text-[#D4AF37]">TIBEB</span>
+            <div className="flex items-center gap-3 select-none">
+              <div className="w-9 h-9 bg-gradient-to-br from-[#FFFDF7] via-[#FAF5EA] to-[#F5EEDC] rounded-xl flex items-center justify-center border-2 border-[#D4AF37] shadow-sm shrink-0">
+                <Shield className="w-5 h-5 text-[#B58E22]" />
               </div>
-              <p className="text-[10px] tracking-[0.25em] uppercase text-gray-400 mt-0.5">
-                ADDIS ABABA · LUXURY HERITAGE
-              </p>
+              <div className="flex flex-col">
+                <div className="flex items-center gap-1.5">
+                  <span className="font-serif text-xl font-bold tracking-wider text-white">YARED</span>
+                  <span className="text-[#D4AF37] font-serif text-sm">❖</span>
+                  <span className="font-serif text-xl font-bold tracking-wider text-[#D4AF37]">TIBEB</span>
+                </div>
+                <p className="text-[9px] tracking-[0.22em] uppercase text-gray-400">
+                  ADDIS ABABA · LUXURY HERITAGE
+                </p>
+              </div>
             </div>
 
             <p className="text-xs text-gray-300 leading-relaxed font-sans">

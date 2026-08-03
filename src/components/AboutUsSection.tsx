@@ -20,7 +20,7 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({ aboutUsUrl, soci
   };
 
   return (
-    <section className="bg-[#14100D] text-white py-16 lg:py-24 border-t border-b border-[#D4AF37]/30 relative overflow-hidden">
+    <section className="bg-[#0D0A08] text-white py-16 lg:py-24 border-t border-b border-[#D4AF37]/30 relative overflow-hidden">
       
       {/* Background Subtle Accent Pattern */}
       <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:32px_32px] pointer-events-none" />

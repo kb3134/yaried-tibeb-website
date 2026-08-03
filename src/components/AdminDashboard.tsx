@@ -32,7 +32,8 @@ import {
   Star,
   Sparkles,
   FolderPlus,
-  LogOut
+  LogOut,
+  Shield
 } from 'lucide-react';
 
 interface AdminDashboardProps {
@@ -466,7 +467,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   };
 
   return (
-    <div className="bg-[#FAF8F3] text-[#1A1817] min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+    <div className="bg-white text-[#181310] min-h-screen py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-6">
         
         {/* Top Header Banner matching Screenshot 7 exactly */}
@@ -475,15 +476,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           {/* Logo & Subtitle */}
           <div className="flex items-center gap-3 sm:gap-5 z-10 w-full sm:w-auto">
             {/* Crest Logo */}
-            <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full border-2 border-[#D4AF37] bg-black/60 flex items-center justify-center shrink-0 overflow-hidden p-1">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border-2 border-[#D4AF37] bg-gradient-to-br from-[#FFFDF7] via-[#FAF5EA] to-[#F5EEDC] flex items-center justify-center shrink-0 shadow-md overflow-hidden">
               {bLogoUrl ? (
-                <img src={bLogoUrl} alt="Logo" className="w-full h-full object-contain" />
+                <img src={bLogoUrl} alt="Logo" className="w-full h-full object-contain rounded-xl" />
               ) : (
-                <div className="text-center">
-                  <span className="block font-serif text-[8px] sm:text-[9px] tracking-widest text-[#D4AF37] uppercase font-bold">YARED</span>
-                  <span className="block font-serif text-sm sm:text-lg text-[#D4AF37] font-bold">❖</span>
-                  <span className="block font-serif text-[8px] sm:text-[9px] tracking-widest text-[#D4AF37] uppercase font-bold">TIBEB</span>
-                </div>
+                <Shield className="w-7 h-7 text-[#B58E22]" />
               )}
             </div>
 

@@ -58,17 +58,17 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
   };
 
   return (
-    <section className="bg-[#F6F1E7] text-[#1A1817] pt-[37px] pb-3 sm:pb-4 lg:pb-6 border-b border-[#C5A059]/20 relative overflow-hidden">
+    <section className="bg-white text-[#181310] pt-8 sm:pt-12 pb-10 sm:pb-14 lg:pb-16 border-b border-[#D4AF37]/30 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Left Visual Image Frame with Dynamic Slide Carousel */}
           <div className="lg:col-span-6 order-2 lg:order-1 relative">
             <div className="relative mx-auto max-w-lg lg:max-w-none">
               
               {/* Image Frame & Slider Container */}
-              <div className="relative rounded-2xl overflow-hidden border-2 border-[#C5A059]/40 shadow-2xl group h-[480px] sm:h-[580px] bg-[#1A1817]">
+              <div className="relative rounded-2xl overflow-hidden border border-[#D4AF37]/40 shadow-2xl group h-[480px] sm:h-[580px] bg-[#14100D]">
                 
                 <AnimatePresence mode="wait">
                   <motion.div

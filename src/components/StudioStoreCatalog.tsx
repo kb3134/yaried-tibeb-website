@@ -201,12 +201,12 @@ export const StudioStoreCatalog: React.FC<StudioStoreCatalogProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         
         {/* Results Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-gray-200 text-xs font-serif gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#D4AF37]/25 text-xs font-serif gap-3">
           <div className="flex items-center gap-2">
-            <span className="font-bold uppercase tracking-widest text-[#8B0000]">
+            <span className="font-bold uppercase tracking-widest text-[#B58E22]">
               {selectedCategory === 'all' ? 'ALL COLLECTIONS' : `${selectedCategory.toUpperCase()} COLLECTION`}
             </span>
-            <span className="text-gray-400">•</span>
+            <span className="text-[#D4AF37]/50">•</span>
             <span className="text-gray-600 italic">
               {filteredProducts.length === 0
                 ? '0 items'
@@ -219,15 +219,15 @@ export const StudioStoreCatalog: React.FC<StudioStoreCatalogProps> = ({
 
         {/* Product Display Grid */}
         {filteredProducts.length === 0 ? (
-          <div className="my-16 bg-white rounded-xl p-12 text-center border border-amber-200 space-y-4 max-w-lg mx-auto shadow-sm">
-            <Sparkles className="w-10 h-10 text-[#C5A059] mx-auto animate-pulse" />
-            <h3 className="font-serif text-lg font-bold text-[#1A1817]">No products found in this collection</h3>
-            <p className="text-xs text-gray-500 font-sans leading-relaxed">
+          <div className="my-16 bg-white rounded-2xl p-12 text-center border border-[#E6D9C0] space-y-4 max-w-lg mx-auto shadow-xs">
+            <Sparkles className="w-10 h-10 text-[#D4AF37] mx-auto animate-pulse" />
+            <h3 className="font-serif text-lg font-bold text-[#181310]">No products found in this collection</h3>
+            <p className="text-xs text-gray-600 font-sans leading-relaxed">
               There are currently no items matching your filter criteria. Try choosing a different collection or resetting your filters.
             </p>
             <button
               onClick={handleResetFilters}
-              className="mt-2 px-5 py-2.5 bg-[#1A1817] text-amber-300 text-xs font-serif font-bold uppercase tracking-wider rounded-sm hover:bg-[#8B0000] hover:text-white transition cursor-pointer"
+              className="mt-2 px-6 py-2.5 bg-[#181310] text-[#E5D7B8] text-xs font-serif font-bold uppercase tracking-wider rounded-xl hover:bg-[#8B0000] hover:text-white transition cursor-pointer shadow-md"
             >
               Reset All Filters
             </button>

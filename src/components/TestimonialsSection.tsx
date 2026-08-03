@@ -30,18 +30,18 @@ export const TestimonialsSection: React.FC = () => {
   ];
 
   return (
-    <section className="bg-[#FDFBF7] py-16 lg:py-20 border-t border-b border-[#1A1817]/10">
+    <section className="bg-white py-16 lg:py-24 border-t border-b border-[#D4AF37]/25">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Header */}
         <div className="text-center space-y-2">
-          <p className="text-xs font-serif uppercase tracking-[0.25em] text-[#C5A059] font-bold">
+          <p className="text-xs font-serif uppercase tracking-[0.25em] text-[#C5A028] font-bold">
             GLOBAL CUSTOMER ACCLAIM
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1A1817]">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#181310]">
             Voices of Heritage
           </h2>
-          <div className="w-12 h-0.5 bg-[#C5A059] mx-auto mt-2" />
+          <div className="w-12 h-0.5 bg-[#D4AF37] mx-auto mt-2" />
         </div>
 
         {/* Testimonials Cards Grid */}
@@ -49,7 +49,7 @@ export const TestimonialsSection: React.FC = () => {
           {testimonials.map((item) => (
             <div
               key={item.id}
-              className="bg-white border border-gray-200/80 rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-6"
+              className="bg-white border border-[#E6D9C0] hover:border-[#D4AF37] rounded-2xl p-6 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between space-y-6"
             >
               <div className="space-y-4">
                 {/* 5 Stars */}

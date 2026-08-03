@@ -843,7 +843,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] text-[#1A1817] flex flex-col font-sans selection:bg-[#D4AF37] selection:text-[#1A1817] relative">
+    <div className="min-h-screen bg-white text-[#181310] flex flex-col font-sans selection:bg-[#D4AF37] selection:text-[#181310] relative">
       
       {/* Floating Right Social Bar */}
       <FloatingSocialBar />

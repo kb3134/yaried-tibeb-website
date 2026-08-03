@@ -67,7 +67,7 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
     (priceRange[0] > 0 || priceRange[1] < maxPossiblePrice ? 1 : 0);
 
   return (
-    <div className="bg-[#FAF6EA] border-y border-[#D4AF37]/20 py-2.5 sm:py-3 sticky top-16 z-30 shadow-xs backdrop-blur-md">
+    <div className="bg-white/95 border-y border-[#D4AF37]/25 py-2.5 sm:py-3 sticky top-16 z-30 shadow-xs backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
         
         {/* Search Notice */}

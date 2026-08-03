@@ -8,7 +8,8 @@ import {
   Crown,
   Sparkles,
   Gem,
-  ChevronRight
+  ChevronRight,
+  Shield
 } from 'lucide-react';
 import { Currency } from '../types';
 import { CURRENCY_RATES } from '../data/mockData';
@@ -54,20 +55,34 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       {/* Top Luxury Announcement Ticker */}
-      <div className="bg-black text-[#F5D77F] text-xs font-serif font-bold py-2.5 px-3 sm:px-4 border-b border-[#D4AF37]/40 text-center flex items-center justify-between tracking-widest uppercase select-none">
-        <div className="max-w-7xl mx-auto w-full flex items-center justify-between">
+      <div className="bg-[#0A0807] text-[#F5D77F] text-xs font-serif font-bold py-2 px-3 sm:px-6 border-b border-[#D4AF37]/30 text-center flex items-center justify-between tracking-widest uppercase select-none">
+        <div className="max-w-7xl mx-auto w-full flex items-center justify-between gap-2">
           <span className="hidden md:inline-flex items-center gap-1.5 text-[#D4AF37]">
             <Sparkles className="w-3.5 h-3.5 text-[#F5D77F]" />
-            <span className="font-bold">ADDIS ABABA ATELIER</span>
+            <span className="font-bold tracking-[0.18em]">ADDIS ABABA ATELIER</span>
           </span>
 
-          <p className="mx-auto flex items-center justify-center gap-2 font-bold text-[10px] sm:text-xs tracking-wider sm:tracking-widest">
+          <p className="mx-auto flex items-center justify-center gap-2 font-bold text-[10px] sm:text-xs tracking-wider sm:tracking-[0.2em]">
             <span className="text-[#F5D77F]">❖</span>
             <span>TIMELESS TRADITION, MODERN LUXURY.</span>
             <span className="text-[#F5D77F]">❖</span>
           </p>
 
-          <div className="hidden md:block w-36" />
+          {/* Currency Switcher Dropdown */}
+          <div className="flex items-center gap-1.5 text-[11px]">
+            <span className="hidden sm:inline text-gray-400 font-sans text-[10px]">CURRENCY:</span>
+            <select
+              value={currentCurrency}
+              onChange={(e) => onCurrencyChange(e.target.value as Currency)}
+              className="bg-[#181310] text-[#F5D77F] border border-[#D4AF37]/40 rounded px-2 py-0.5 font-mono font-bold text-[10px] focus:outline-none cursor-pointer hover:border-[#D4AF37]"
+            >
+              <option value="ETB">ETB (ብር)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="CAD">CAD ($)</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -90,12 +105,12 @@ export const Header: React.FC<HeaderProps> = ({
             }}
             className="cursor-pointer group flex items-center gap-2 select-none shrink transition transform hover:scale-[1.01] min-w-0"
           >
-            {/* Gold Loom Crest Icon or Custom Logo */}
+            {/* Gold Shield Emblem Logo */}
             {logoUrl ? (
-              <img src={logoUrl} alt="Yared Tibeb Logo" className="h-7 sm:h-9 w-auto object-contain rounded-xs border border-[#D4AF37] shrink-0" />
+              <img src={logoUrl} alt="Yared Tibeb Logo" className="h-8 sm:h-10 w-auto object-contain rounded-xl border-2 border-[#D4AF37] shrink-0 shadow-xs" />
             ) : (
-              <div className="w-7 h-7 sm:w-9 sm:h-9 bg-black rounded-xs flex items-center justify-center border border-[#D4AF37]/80 shadow-md gold-border-glow shrink-0">
-                <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#F5D77F]" />
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-[#FFFDF7] via-[#FAF5EA] to-[#F5EEDC] rounded-xl flex items-center justify-center border-2 border-[#D4AF37] shadow-sm shrink-0 group-hover:border-[#F5D77F] transition duration-300">
+                <Shield className="w-4 sm:w-5 h-4 sm:h-5 text-[#B58E22]" />
               </div>
             )}
             <div className="flex flex-col min-w-0">

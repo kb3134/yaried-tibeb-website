@@ -44,7 +44,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   return (
     <div 
       onClick={() => onQuickView(product)}
-      className="group cursor-pointer bg-[#FCF9F2] rounded-2xl border border-[#E5D3AC] hover:border-[#C5A059] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden relative"
+      className="group cursor-pointer bg-white rounded-2xl border border-[#E6D9C0] hover:border-[#D4AF37] shadow-xs hover:shadow-2xl transition-all duration-300 flex flex-col overflow-hidden relative"
     >
       
       {/* Top Floating Badges */}
@@ -119,7 +119,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       </div>
 
       {/* Product Info Section */}
-      <div className="p-4 flex-1 flex flex-col justify-between space-y-2.5 bg-[#FCF9F2]">
+      <div className="p-4 flex-1 flex flex-col justify-between space-y-2.5 bg-white">
         
         <div>
           {/* Amharic Title & Category */}
