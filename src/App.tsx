@@ -961,6 +961,15 @@ export default function App() {
                 heroBannerUrl={brandingImages.heroBannerUrl}
                 heroSecondaryUrl={brandingImages.heroSecondaryUrl}
                 heroTertiaryUrl={brandingImages.heroTertiaryUrl}
+                heroBannerBadge={brandingImages.heroBannerBadge}
+                heroBannerTitle={brandingImages.heroBannerTitle}
+                heroBannerSubtitle={brandingImages.heroBannerSubtitle}
+                heroSecondaryBadge={brandingImages.heroSecondaryBadge}
+                heroSecondaryTitle={brandingImages.heroSecondaryTitle}
+                heroSecondarySubtitle={brandingImages.heroSecondarySubtitle}
+                heroTertiaryBadge={brandingImages.heroTertiaryBadge}
+                heroTertiaryTitle={brandingImages.heroTertiaryTitle}
+                heroTertiarySubtitle={brandingImages.heroTertiarySubtitle}
                 onExploreCollections={() => setActiveTab('collections')}
                 onBookBespoke={() => setActiveTab('bespoke')}
               />

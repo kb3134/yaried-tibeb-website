@@ -7,6 +7,15 @@ interface HeroBannerProps {
   heroBannerUrl?: string;
   heroSecondaryUrl?: string;
   heroTertiaryUrl?: string;
+  heroBannerBadge?: string;
+  heroBannerTitle?: string;
+  heroBannerSubtitle?: string;
+  heroSecondaryBadge?: string;
+  heroSecondaryTitle?: string;
+  heroSecondarySubtitle?: string;
+  heroTertiaryBadge?: string;
+  heroTertiaryTitle?: string;
+  heroTertiarySubtitle?: string;
   onExploreCollections: () => void;
   onBookBespoke: () => void;
 }
@@ -15,27 +24,36 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
   heroBannerUrl,
   heroSecondaryUrl,
   heroTertiaryUrl,
+  heroBannerBadge,
+  heroBannerTitle,
+  heroBannerSubtitle,
+  heroSecondaryBadge,
+  heroSecondaryTitle,
+  heroSecondarySubtitle,
+  heroTertiaryBadge,
+  heroTertiaryTitle,
+  heroTertiarySubtitle,
   onExploreCollections,
   onBookBespoke,
 }) => {
   const slides = [
     {
       url: heroBannerUrl || HERO_IMAGE_PRIMARY,
-      badge: '100% ROYAL HERITAGE',
-      title: 'Master Handwoven Shemma',
-      subtitle: 'Pure Cotton & Metallic Gold Thread · Addis Ababa Weavers',
+      badge: heroBannerBadge || '100% ROYAL HERITAGE',
+      title: heroBannerTitle || 'Master Handwoven Shemma',
+      subtitle: heroBannerSubtitle || 'Pure Cotton & Metallic Gold Thread · Addis Ababa Weavers',
     },
     {
       url: heroSecondaryUrl || HERO_IMAGE_CAMPAIGN,
-      badge: 'EMPRESS COUTURE',
-      title: 'Royal AXUM Chevron Design',
-      subtitle: 'Hand-embroidered Tibeb Motifs · Custom Atelier Fitting',
+      badge: heroSecondaryBadge || 'EMPRESS COUTURE',
+      title: heroSecondaryTitle || 'Royal AXUM Chevron Design',
+      subtitle: heroSecondarySubtitle || 'Hand-embroidered Tibeb Motifs · Custom Atelier Fitting',
     },
     {
       url: heroTertiaryUrl || HABESHA_KEMIS_IMAGE,
-      badge: 'BESPOKE BRIDAL',
-      title: 'Hand-crafted Kemis Gowns',
-      subtitle: '35+ Years of Loom Legacy & Tradition',
+      badge: heroTertiaryBadge || 'BESPOKE BRIDAL',
+      title: heroTertiaryTitle || 'Hand-crafted Kemis Gowns',
+      subtitle: heroTertiarySubtitle || '35+ Years of Loom Legacy & Tradition',
     },
   ];
 

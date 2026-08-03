@@ -3,7 +3,8 @@ import { StudioImage, StudioCategory, Product, Currency } from '../types';
 import { ProductCard } from './ProductCard';
 import { Pagination } from './Pagination';
 import { ResponsiveCategoryBar } from './ResponsiveCategoryBar';
-import { Search, Filter, Sparkles, Eye, X, ArrowUpDown, Tag, Calendar, Layers, ChevronRight, MessageSquare, Compass, RefreshCw, ShoppingBag } from 'lucide-react';
+import { CURRENCY_RATES } from '../data/mockData';
+import { Search, Filter, Sparkles, Eye, X, ArrowUpDown, Tag, Calendar, Layers, ChevronRight, MessageSquare, Compass, RefreshCw, ShoppingBag, Coins } from 'lucide-react';
 
 interface StudioGalleryPageProps {
   studioImages: StudioImage[];
@@ -34,6 +35,30 @@ export const StudioGalleryPage: React.FC<StudioGalleryPageProps> = ({
   const [sortBy, setSortBy] = useState<string>('featured');
   const [visibleCount, setVisibleCount] = useState<number>(8);
 
+  const rateObj = useMemo(() => CURRENCY_RATES[currency] || { code: 'ETB', symbol: 'ETB ', rateToUSD: 1 }, [currency]);
+
+  // Calculate maximum price of studio products
+  const maxProductPriceInCurrency = useMemo(() => {
+    if (!products || products.length === 0) return 100000;
+    const studioProducts = products.filter(p => {
+      const pStudioCat = (p.studioCategory || '').toLowerCase().trim();
+      const isStudioCol = p.collections?.includes('studio') || p.category === 'studio';
+      return pStudioCat !== '' || isStudioCol;
+    });
+    if (studioProducts.length === 0) return 100000;
+    const maxUSD = Math.max(...studioProducts.map(p => p.priceUSD || 0), 1000);
+    return Math.ceil(maxUSD * rateObj.rateToUSD);
+  }, [products, rateObj]);
+
+  const [selectedMaxPrice, setSelectedMaxPrice] = useState<number>(100000);
+
+  // Sync state max price with calculated maximum when currency or products load
+  useEffect(() => {
+    if (maxProductPriceInCurrency > 0) {
+      setSelectedMaxPrice(maxProductPriceInCurrency);
+    }
+  }, [maxProductPriceInCurrency]);
+
   // Pagination state
   const [currentPage, setCurrentPage] = useState<number>(1);
   const itemsPerPage = 6;
@@ -41,7 +66,7 @@ export const StudioGalleryPage: React.FC<StudioGalleryPageProps> = ({
   // Reset page when filters change
   useEffect(() => {
     setCurrentPage(1);
-  }, [selectedCategory, searchQuery, sortBy]);
+  }, [selectedCategory, searchQuery, sortBy, selectedMaxPrice]);
 
   // Selected Image for Lightbox Modal
   const [selectedLightboxImage, setSelectedLightboxImage] = useState<StudioImage | null>(null);
@@ -134,6 +159,14 @@ export const StudioGalleryPage: React.FC<StudioGalleryPageProps> = ({
         );
       }
 
+      // 2.5. Price Filter
+      if (selectedMaxPrice > 0) {
+        results = results.filter(p => {
+          const converted = Math.round(p.priceUSD * rateObj.rateToUSD);
+          return converted <= selectedMaxPrice;
+        });
+      }
+
       // 3. Sort
       results = [...results].sort((a, b) => {
         if (sortBy === 'newest') return (b.createdAt || '').localeCompare(a.createdAt || '');
@@ -142,7 +175,7 @@ export const StudioGalleryPage: React.FC<StudioGalleryPageProps> = ({
       });
 
       return results;
-    }, [products, selectedCategory, searchQuery, sortBy]);
+    }, [products, selectedCategory, searchQuery, sortBy, selectedMaxPrice, rateObj]);
 
     // Total pages calculation
     const totalPages = Math.ceil(filteredStudioProducts.length / itemsPerPage);
@@ -153,6 +186,7 @@ export const StudioGalleryPage: React.FC<StudioGalleryPageProps> = ({
       setSelectedCategory('all');
       setSearchQuery('');
       setSortBy('featured');
+      setSelectedMaxPrice(maxProductPriceInCurrency);
       setCurrentPage(1);
     };
 
@@ -302,6 +336,46 @@ export const StudioGalleryPage: React.FC<StudioGalleryPageProps> = ({
                     </button>
                   );
                 })}
+              </div>
+            </div>
+
+            {/* Price Filter Box */}
+            <div className="bg-white rounded-xl border border-[#E5DFD3] p-5 shadow-xs space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-[#E5DFD3]">
+                <h2 className="font-serif font-bold text-sm text-[#231B15] flex items-center gap-2 uppercase tracking-wider">
+                  <Tag className="w-4 h-4 text-[#D4AF37]" />
+                  <span>Price Filter</span>
+                </h2>
+                {selectedMaxPrice < maxProductPriceInCurrency && (
+                  <button
+                    onClick={() => setSelectedMaxPrice(maxProductPriceInCurrency)}
+                    className="text-[10px] font-sans text-[#8B0000] hover:underline font-semibold cursor-pointer"
+                  >
+                    Reset
+                  </button>
+                )}
+              </div>
+              
+              <div className="space-y-3">
+                <div className="flex items-center justify-between text-xs text-gray-600 font-serif">
+                  <span>Max Price:</span>
+                  <span className="font-bold text-[#231B15]">
+                    {rateObj.symbol}{selectedMaxPrice.toLocaleString()}
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={maxProductPriceInCurrency}
+                  step={rateObj.symbol.trim() === 'ETB' ? 1000 : 50}
+                  value={selectedMaxPrice}
+                  onChange={(e) => setSelectedMaxPrice(Number(e.target.value))}
+                  className="w-full accent-[#D4AF37] cursor-pointer"
+                />
+                <div className="flex justify-between text-[10px] text-gray-400 font-serif">
+                  <span>{rateObj.symbol}0</span>
+                  <span>{rateObj.symbol}{maxProductPriceInCurrency.toLocaleString()}</span>
+                </div>
               </div>
             </div>
 

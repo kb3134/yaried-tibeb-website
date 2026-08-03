@@ -37,7 +37,16 @@ export const DEFAULT_BRANDING_IMAGES: BrandingImages = {
     instagram: 'https://www.instagram.com/yared_tibeb?igsh=MW5hNXI5NXQyd3Q4NA==',
     tiktok: 'https://www.tiktok.com/@yared_tibeb_',
     telegram: 'https://t.me/+251923095380'
-  }
+  },
+  heroBannerBadge: '100% ROYAL HERITAGE',
+  heroBannerTitle: 'Master Handwoven Shemma',
+  heroBannerSubtitle: 'Pure Cotton & Metallic Gold Thread · Addis Ababa Weavers',
+  heroSecondaryBadge: 'EMPRESS COUTURE',
+  heroSecondaryTitle: 'Royal AXUM Chevron Design',
+  heroSecondarySubtitle: 'Hand-embroidered Tibeb Motifs · Custom Atelier Fitting',
+  heroTertiaryBadge: 'BESPOKE BRIDAL',
+  heroTertiaryTitle: 'Hand-crafted Kemis Gowns',
+  heroTertiarySubtitle: '35+ Years of Loom Legacy & Tradition'
 };
 
 export const MOCK_WEAVERS: Weaver[] = [

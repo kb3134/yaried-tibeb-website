@@ -163,6 +163,19 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [bPromotionalBannerUrl, setBPromotionalBannerUrl] = useState(brandingImages?.promotionalBannerUrl || '');
   const [bLookbookUrls, setBLookbookUrls] = useState<string[]>(brandingImages?.lookbookUrls || ['', '', '', '']);
 
+  // Custom slide text states
+  const [bHeroBannerBadge, setBHeroBannerBadge] = useState(brandingImages?.heroBannerBadge || '');
+  const [bHeroBannerTitle, setBHeroBannerTitle] = useState(brandingImages?.heroBannerTitle || '');
+  const [bHeroBannerSubtitle, setBHeroBannerSubtitle] = useState(brandingImages?.heroBannerSubtitle || '');
+
+  const [bHeroSecondaryBadge, setBHeroSecondaryBadge] = useState(brandingImages?.heroSecondaryBadge || '');
+  const [bHeroSecondaryTitle, setBHeroSecondaryTitle] = useState(brandingImages?.heroSecondaryTitle || '');
+  const [bHeroSecondarySubtitle, setBHeroSecondarySubtitle] = useState(brandingImages?.heroSecondarySubtitle || '');
+
+  const [bHeroTertiaryBadge, setBHeroTertiaryBadge] = useState(brandingImages?.heroTertiaryBadge || '');
+  const [bHeroTertiaryTitle, setBHeroTertiaryTitle] = useState(brandingImages?.heroTertiaryTitle || '');
+  const [bHeroTertiarySubtitle, setBHeroTertiarySubtitle] = useState(brandingImages?.heroTertiarySubtitle || '');
+
   // Social Links state
   const [bFacebookUrl, setBFacebookUrl] = useState(brandingImages?.socialLinks?.facebook || 'https://www.facebook.com/share/1FvXdXCEnC/');
   const [bInstagramUrl, setBInstagramUrl] = useState(brandingImages?.socialLinks?.instagram || 'https://www.instagram.com/yared_tibeb?igsh=MW5hNXI5NXQyd3Q4NA==');
@@ -179,6 +192,19 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       setBCraftsmanshipUrl(brandingImages.craftsmanshipUrl || '');
       setBPromotionalBannerUrl(brandingImages.promotionalBannerUrl || '');
       setBLookbookUrls(brandingImages.lookbookUrls || ['', '', '', '']);
+      
+      setBHeroBannerBadge(brandingImages.heroBannerBadge || '');
+      setBHeroBannerTitle(brandingImages.heroBannerTitle || '');
+      setBHeroBannerSubtitle(brandingImages.heroBannerSubtitle || '');
+      
+      setBHeroSecondaryBadge(brandingImages.heroSecondaryBadge || '');
+      setBHeroSecondaryTitle(brandingImages.heroSecondaryTitle || '');
+      setBHeroSecondarySubtitle(brandingImages.heroSecondarySubtitle || '');
+      
+      setBHeroTertiaryBadge(brandingImages.heroTertiaryBadge || '');
+      setBHeroTertiaryTitle(brandingImages.heroTertiaryTitle || '');
+      setBHeroTertiarySubtitle(brandingImages.heroTertiarySubtitle || '');
+
       if (brandingImages.socialLinks) {
         setBFacebookUrl(brandingImages.socialLinks.facebook || '');
         setBInstagramUrl(brandingImages.socialLinks.instagram || '');
@@ -199,6 +225,19 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         craftsmanshipUrl: updatedFields.craftsmanshipUrl !== undefined ? updatedFields.craftsmanshipUrl : bCraftsmanshipUrl,
         promotionalBannerUrl: updatedFields.promotionalBannerUrl !== undefined ? updatedFields.promotionalBannerUrl : bPromotionalBannerUrl,
         lookbookUrls: updatedFields.lookbookUrls !== undefined ? updatedFields.lookbookUrls : bLookbookUrls,
+        
+        heroBannerBadge: updatedFields.heroBannerBadge !== undefined ? updatedFields.heroBannerBadge : bHeroBannerBadge,
+        heroBannerTitle: updatedFields.heroBannerTitle !== undefined ? updatedFields.heroBannerTitle : bHeroBannerTitle,
+        heroBannerSubtitle: updatedFields.heroBannerSubtitle !== undefined ? updatedFields.heroBannerSubtitle : bHeroBannerSubtitle,
+        
+        heroSecondaryBadge: updatedFields.heroSecondaryBadge !== undefined ? updatedFields.heroSecondaryBadge : bHeroSecondaryBadge,
+        heroSecondaryTitle: updatedFields.heroSecondaryTitle !== undefined ? updatedFields.heroSecondaryTitle : bHeroSecondaryTitle,
+        heroSecondarySubtitle: updatedFields.heroSecondarySubtitle !== undefined ? updatedFields.heroSecondarySubtitle : bHeroSecondarySubtitle,
+        
+        heroTertiaryBadge: updatedFields.heroTertiaryBadge !== undefined ? updatedFields.heroTertiaryBadge : bHeroTertiaryBadge,
+        heroTertiaryTitle: updatedFields.heroTertiaryTitle !== undefined ? updatedFields.heroTertiaryTitle : bHeroTertiaryTitle,
+        heroTertiarySubtitle: updatedFields.heroTertiarySubtitle !== undefined ? updatedFields.heroTertiarySubtitle : bHeroTertiarySubtitle,
+
         socialLinks: updatedFields.socialLinks !== undefined ? updatedFields.socialLinks : {
           facebook: bFacebookUrl,
           instagram: bInstagramUrl,
@@ -817,44 +856,93 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 {/* 2. Primary Hero Banner */}
                 <div className="bg-[#FAF6EC] border border-[#E5DFD3] rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="font-serif font-bold text-[#231B15] text-sm">Primary Hero Banner</label>
+                    <label className="font-serif font-bold text-[#231B15] text-sm">Primary Hero Banner (Slide 1)</label>
                     <span className="text-[10px] text-gray-500 font-mono">Homepage Hero</span>
                   </div>
-                  <div className="flex gap-3 items-center">
-                    <div className="w-16 h-20 rounded-xl bg-gray-200 border border-[#D4AF37]/50 overflow-hidden shrink-0">
+                  <div className="flex gap-3 items-start">
+                    <div className="w-16 h-20 rounded-xl bg-gray-200 border border-[#D4AF37]/50 overflow-hidden shrink-0 mt-1">
                       {bHeroBannerUrl && (
                         <img src={bHeroBannerUrl} alt="Hero" className="w-full h-full object-cover" />
                       )}
                     </div>
-                    <div className="flex-1 space-y-2">
-                      <input
-                        type="text"
-                        placeholder="Image URL"
-                        value={bHeroBannerUrl}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setBHeroBannerUrl(val);
-                          autoSaveBranding({ heroBannerUrl: val });
-                        }}
-                        className="w-full p-2 bg-white border border-gray-300 rounded-lg text-[#231B15]"
-                      />
-                      <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#231B15] text-[#D4AF37] hover:bg-black rounded-lg cursor-pointer text-[11px] font-bold">
-                        <Upload className="w-3.5 h-3.5" />
-                        <span>Upload Hero Image</span>
+                    <div className="flex-1 space-y-3">
+                      <div className="space-y-1.5">
                         <input
-                          type="file"
-                          accept="image/*"
-                          className="hidden"
+                          type="text"
+                          placeholder="Image URL"
+                          value={bHeroBannerUrl}
                           onChange={(e) => {
-                            if (e.target.files?.[0]) {
-                              handleFileUpload(e.target.files[0], (dataUrl) => {
-                                setBHeroBannerUrl(dataUrl);
-                                autoSaveBranding({ heroBannerUrl: dataUrl });
-                              });
-                            }
+                            const val = e.target.value;
+                            setBHeroBannerUrl(val);
+                            autoSaveBranding({ heroBannerUrl: val });
                           }}
+                          className="w-full p-2 bg-white border border-gray-300 rounded-lg text-[#231B15] text-xs"
                         />
-                      </label>
+                        <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#231B15] text-[#D4AF37] hover:bg-black rounded-lg cursor-pointer text-[11px] font-bold">
+                          <Upload className="w-3.5 h-3.5" />
+                          <span>Upload Hero Image</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) => {
+                              if (e.target.files?.[0]) {
+                                handleFileUpload(e.target.files[0], (dataUrl) => {
+                                  setBHeroBannerUrl(dataUrl);
+                                  autoSaveBranding({ heroBannerUrl: dataUrl });
+                                });
+                              }
+                            }}
+                          />
+                        </label>
+                      </div>
+
+                      {/* Slide 1 Custom Texts */}
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-[#E5DFD3]">
+                        <div>
+                          <label className="block text-[10px] text-gray-500 font-bold mb-1 uppercase tracking-wider">Slide 1 Badge</label>
+                          <input
+                            type="text"
+                            placeholder="e.g. 100% ROYAL HERITAGE"
+                            value={bHeroBannerBadge}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setBHeroBannerBadge(val);
+                              autoSaveBranding({ heroBannerBadge: val });
+                            }}
+                            className="w-full p-2 bg-white border border-gray-300 rounded-lg text-[#231B15] text-xs"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] text-gray-500 font-bold mb-1 uppercase tracking-wider">Slide 1 Title</label>
+                          <input
+                            type="text"
+                            placeholder="e.g. Master Handwoven Shemma"
+                            value={bHeroBannerTitle}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setBHeroBannerTitle(val);
+                              autoSaveBranding({ heroBannerTitle: val });
+                            }}
+                            className="w-full p-2 bg-white border border-gray-300 rounded-lg text-[#231B15] text-xs"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] text-gray-500 font-bold mb-1 uppercase tracking-wider">Slide 1 Subtitle / Desc</label>
+                          <input
+                            type="text"
+                            placeholder="e.g. Pure Cotton & Gold Thread"
+                            value={bHeroBannerSubtitle}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setBHeroBannerSubtitle(val);
+                              autoSaveBranding({ heroBannerSubtitle: val });
+                            }}
+                            className="w-full p-2 bg-white border border-gray-300 rounded-lg text-[#231B15] text-xs"
+                          />
+                        </div>
+                      </div>
+
                     </div>
                   </div>
                 </div>
@@ -862,44 +950,93 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 {/* 3. Campaign Secondary */}
                 <div className="bg-[#FAF6EC] border border-[#E5DFD3] rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="font-serif font-bold text-[#231B15] text-sm">Campaign Secondary Banner</label>
+                    <label className="font-serif font-bold text-[#231B15] text-sm">Campaign Secondary Banner (Slide 2)</label>
                     <span className="text-[10px] text-gray-500 font-mono">Secondary Banner</span>
                   </div>
-                  <div className="flex gap-3 items-center">
-                    <div className="w-16 h-16 rounded-xl bg-gray-200 border border-[#D4AF37]/50 overflow-hidden shrink-0">
+                  <div className="flex gap-3 items-start">
+                    <div className="w-16 h-20 rounded-xl bg-gray-200 border border-[#D4AF37]/50 overflow-hidden shrink-0 mt-1">
                       {bHeroSecondaryUrl && (
                         <img src={bHeroSecondaryUrl} alt="Campaign" className="w-full h-full object-cover" />
                       )}
                     </div>
-                    <div className="flex-1 space-y-2">
-                      <input
-                        type="text"
-                        placeholder="Image URL"
-                        value={bHeroSecondaryUrl}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setBHeroSecondaryUrl(val);
-                          autoSaveBranding({ heroSecondaryUrl: val });
-                        }}
-                        className="w-full p-2 bg-white border border-gray-300 rounded-lg text-[#231B15]"
-                      />
-                      <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#231B15] text-[#D4AF37] hover:bg-black rounded-lg cursor-pointer text-[11px] font-bold">
-                        <Upload className="w-3.5 h-3.5" />
-                        <span>Upload Campaign File</span>
+                    <div className="flex-1 space-y-3">
+                      <div className="space-y-1.5">
                         <input
-                          type="file"
-                          accept="image/*"
-                          className="hidden"
+                          type="text"
+                          placeholder="Image URL"
+                          value={bHeroSecondaryUrl}
                           onChange={(e) => {
-                            if (e.target.files?.[0]) {
-                              handleFileUpload(e.target.files[0], (dataUrl) => {
-                                setBHeroSecondaryUrl(dataUrl);
-                                autoSaveBranding({ heroSecondaryUrl: dataUrl });
-                              });
-                            }
+                            const val = e.target.value;
+                            setBHeroSecondaryUrl(val);
+                            autoSaveBranding({ heroSecondaryUrl: val });
                           }}
+                          className="w-full p-2 bg-white border border-gray-300 rounded-lg text-[#231B15] text-xs"
                         />
-                      </label>
+                        <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#231B15] text-[#D4AF37] hover:bg-black rounded-lg cursor-pointer text-[11px] font-bold">
+                          <Upload className="w-3.5 h-3.5" />
+                          <span>Upload Campaign File</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) => {
+                              if (e.target.files?.[0]) {
+                                handleFileUpload(e.target.files[0], (dataUrl) => {
+                                  setBHeroSecondaryUrl(dataUrl);
+                                  autoSaveBranding({ heroSecondaryUrl: dataUrl });
+                                });
+                              }
+                            }}
+                          />
+                        </label>
+                      </div>
+
+                      {/* Slide 2 Custom Texts */}
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-[#E5DFD3]">
+                        <div>
+                          <label className="block text-[10px] text-gray-500 font-bold mb-1 uppercase tracking-wider">Slide 2 Badge</label>
+                          <input
+                            type="text"
+                            placeholder="e.g. EMPRESS COUTURE"
+                            value={bHeroSecondaryBadge}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setBHeroSecondaryBadge(val);
+                              autoSaveBranding({ heroSecondaryBadge: val });
+                            }}
+                            className="w-full p-2 bg-white border border-gray-300 rounded-lg text-[#231B15] text-xs"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] text-gray-500 font-bold mb-1 uppercase tracking-wider">Slide 2 Title</label>
+                          <input
+                            type="text"
+                            placeholder="e.g. Royal AXUM Chevron Design"
+                            value={bHeroSecondaryTitle}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setBHeroSecondaryTitle(val);
+                              autoSaveBranding({ heroSecondaryTitle: val });
+                            }}
+                            className="w-full p-2 bg-white border border-gray-300 rounded-lg text-[#231B15] text-xs"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] text-gray-500 font-bold mb-1 uppercase tracking-wider">Slide 2 Subtitle / Desc</label>
+                          <input
+                            type="text"
+                            placeholder="e.g. Hand-embroidered Tibeb Motifs"
+                            value={bHeroSecondarySubtitle}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setBHeroSecondarySubtitle(val);
+                              autoSaveBranding({ heroSecondarySubtitle: val });
+                            }}
+                            className="w-full p-2 bg-white border border-gray-300 rounded-lg text-[#231B15] text-xs"
+                          />
+                        </div>
+                      </div>
+
                     </div>
                   </div>
                 </div>
@@ -907,44 +1044,93 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 {/* 4. Third Hero Banner (Home Banner 3) */}
                 <div className="bg-[#FAF6EC] border border-[#E5DFD3] rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="font-serif font-bold text-[#231B15] text-sm">3rd Hero Banner (Homepage Carousel Slide #3)</label>
+                    <label className="font-serif font-bold text-[#231B15] text-sm">3rd Hero Banner (Slide 3)</label>
                     <span className="text-[10px] text-gray-500 font-mono">Home Banner 3</span>
                   </div>
-                  <div className="flex gap-3 items-center">
-                    <div className="w-16 h-16 rounded-xl bg-gray-200 border border-[#D4AF37]/50 overflow-hidden shrink-0">
+                  <div className="flex gap-3 items-start">
+                    <div className="w-16 h-20 rounded-xl bg-gray-200 border border-[#D4AF37]/50 overflow-hidden shrink-0 mt-1">
                       {bHeroTertiaryUrl && (
                         <img src={bHeroTertiaryUrl} alt="3rd Hero Banner" className="w-full h-full object-cover" />
                       )}
                     </div>
-                    <div className="flex-1 space-y-2">
-                      <input
-                        type="text"
-                        placeholder="Image URL"
-                        value={bHeroTertiaryUrl}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setBHeroTertiaryUrl(val);
-                          autoSaveBranding({ heroTertiaryUrl: val });
-                        }}
-                        className="w-full p-2 bg-white border border-gray-300 rounded-lg text-[#231B15]"
-                      />
-                      <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#231B15] text-[#D4AF37] hover:bg-black rounded-lg cursor-pointer text-[11px] font-bold">
-                        <Upload className="w-3.5 h-3.5" />
-                        <span>Upload 3rd Banner File</span>
+                    <div className="flex-1 space-y-3">
+                      <div className="space-y-1.5">
                         <input
-                          type="file"
-                          accept="image/*"
-                          className="hidden"
+                          type="text"
+                          placeholder="Image URL"
+                          value={bHeroTertiaryUrl}
                           onChange={(e) => {
-                            if (e.target.files?.[0]) {
-                              handleFileUpload(e.target.files[0], (dataUrl) => {
-                                setBHeroTertiaryUrl(dataUrl);
-                                autoSaveBranding({ heroTertiaryUrl: dataUrl });
-                              });
-                            }
+                            const val = e.target.value;
+                            setBHeroTertiaryUrl(val);
+                            autoSaveBranding({ heroTertiaryUrl: val });
                           }}
+                          className="w-full p-2 bg-white border border-gray-300 rounded-lg text-[#231B15] text-xs"
                         />
-                      </label>
+                        <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#231B15] text-[#D4AF37] hover:bg-black rounded-lg cursor-pointer text-[11px] font-bold">
+                          <Upload className="w-3.5 h-3.5" />
+                          <span>Upload 3rd Banner File</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) => {
+                              if (e.target.files?.[0]) {
+                                handleFileUpload(e.target.files[0], (dataUrl) => {
+                                  setBHeroTertiaryUrl(dataUrl);
+                                  autoSaveBranding({ heroTertiaryUrl: dataUrl });
+                                });
+                              }
+                            }}
+                          />
+                        </label>
+                      </div>
+
+                      {/* Slide 3 Custom Texts */}
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-[#E5DFD3]">
+                        <div>
+                          <label className="block text-[10px] text-gray-500 font-bold mb-1 uppercase tracking-wider">Slide 3 Badge</label>
+                          <input
+                            type="text"
+                            placeholder="e.g. BESPOKE BRIDAL"
+                            value={bHeroTertiaryBadge}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setBHeroTertiaryBadge(val);
+                              autoSaveBranding({ heroTertiaryBadge: val });
+                            }}
+                            className="w-full p-2 bg-white border border-gray-300 rounded-lg text-[#231B15] text-xs"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] text-gray-500 font-bold mb-1 uppercase tracking-wider">Slide 3 Title</label>
+                          <input
+                            type="text"
+                            placeholder="e.g. Hand-crafted Kemis Gowns"
+                            value={bHeroTertiaryTitle}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setBHeroTertiaryTitle(val);
+                              autoSaveBranding({ heroTertiaryTitle: val });
+                            }}
+                            className="w-full p-2 bg-white border border-gray-300 rounded-lg text-[#231B15] text-xs"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] text-gray-500 font-bold mb-1 uppercase tracking-wider">Slide 3 Subtitle / Desc</label>
+                          <input
+                            type="text"
+                            placeholder="e.g. 35+ Years of Loom Legacy"
+                            value={bHeroTertiarySubtitle}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setBHeroTertiarySubtitle(val);
+                              autoSaveBranding({ heroTertiarySubtitle: val });
+                            }}
+                            className="w-full p-2 bg-white border border-gray-300 rounded-lg text-[#231B15] text-xs"
+                          />
+                        </div>
+                      </div>
+
                     </div>
                   </div>
                 </div>

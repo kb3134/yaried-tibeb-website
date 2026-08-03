@@ -49,6 +49,15 @@ export interface BrandingImages {
   promotionalBannerUrl: string;
   lookbookUrls?: string[];
   socialLinks?: SocialLinks;
+  heroBannerBadge?: string;
+  heroBannerTitle?: string;
+  heroBannerSubtitle?: string;
+  heroSecondaryBadge?: string;
+  heroSecondaryTitle?: string;
+  heroSecondarySubtitle?: string;
+  heroTertiaryBadge?: string;
+  heroTertiaryTitle?: string;
+  heroTertiarySubtitle?: string;
 }
 
 export interface Product {
