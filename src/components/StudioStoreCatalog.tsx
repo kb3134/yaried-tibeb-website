@@ -104,11 +104,9 @@ export const StudioStoreCatalog: React.FC<StudioStoreCatalogProps> = ({
 
   // Filter products strictly based on category and filters
   const filteredProducts = products.filter((product) => {
-    // 0. Ensure no studio products appear in retail
-    const isStudio = Boolean(product.studioCategory) || 
-                     product.collections?.includes('studio') || 
-                     product.category === 'studio';
-    if (isStudio) return false;
+    // 0. Exclude only strict studio-only products
+    const isStudioOnly = product.category === 'studio' || (product.collections && product.collections.includes('studio-only'));
+    if (isStudioOnly) return false;
 
     // 1. Category / Collection matching
     if (!isProductInCollection(product, selectedCategory)) {

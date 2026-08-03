@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 interface PaginationProps {
   currentPage: number;
@@ -43,11 +42,11 @@ export const Pagination: React.FC<PaginationProps> = ({
       {currentPage > 1 && (
         <button
           onClick={() => handlePageSelect(currentPage - 1)}
-          className="w-10 h-10 flex items-center justify-center bg-white border border-[#2D2D2D] text-[#2D2D2D] hover:bg-[#2D2D2D] hover:text-white transition cursor-pointer shadow-2xs text-sm font-sans"
+          className="w-11 h-11 flex items-center justify-center bg-white border border-[#181310] text-[#181310] hover:bg-gray-100 transition cursor-pointer rounded-none text-sm font-sans font-bold select-none"
           aria-label="Previous Page"
           title="Previous Page"
         >
-          <ArrowLeft className="w-4 h-4" />
+          ←
         </button>
       )}
 
@@ -56,16 +55,16 @@ export const Pagination: React.FC<PaginationProps> = ({
         <>
           <button
             onClick={() => handlePageSelect(1)}
-            className={`w-10 h-10 flex items-center justify-center border transition cursor-pointer shadow-2xs text-sm font-sans font-medium ${
+            className={`w-11 h-11 flex items-center justify-center border transition cursor-pointer rounded-none text-sm font-sans font-bold select-none ${
               currentPage === 1
-                ? 'bg-[#2D2D2D] text-white border-[#2D2D2D] font-bold'
-                : 'bg-white text-[#2D2D2D] border-[#2D2D2D] hover:bg-gray-100'
+                ? 'bg-[#181310] text-white border-[#181310]'
+                : 'bg-white text-[#181310] border-[#181310] hover:bg-gray-100'
             }`}
           >
             1
           </button>
           {startPage > 2 && (
-            <span className="w-8 h-10 flex items-center justify-center text-gray-500 font-bold select-none text-xs">...</span>
+            <span className="w-8 h-11 flex items-center justify-center text-[#181310] font-bold select-none text-xs">...</span>
           )}
         </>
       )}
@@ -75,10 +74,10 @@ export const Pagination: React.FC<PaginationProps> = ({
         <button
           key={page}
           onClick={() => handlePageSelect(page)}
-          className={`w-10 h-10 flex items-center justify-center border transition cursor-pointer shadow-2xs text-sm font-sans font-medium ${
+          className={`w-11 h-11 flex items-center justify-center border transition cursor-pointer rounded-none text-sm font-sans font-bold select-none ${
             currentPage === page
-              ? 'bg-[#2D2D2D] text-white border-[#2D2D2D] font-bold'
-              : 'bg-white text-[#2D2D2D] border-[#2D2D2D] hover:bg-gray-100'
+              ? 'bg-[#181310] text-white border-[#181310]'
+              : 'bg-white text-[#181310] border-[#181310] hover:bg-gray-100'
           }`}
         >
           {page}
@@ -89,14 +88,14 @@ export const Pagination: React.FC<PaginationProps> = ({
       {endPage < totalPages && (
         <>
           {endPage < totalPages - 1 && (
-            <span className="w-8 h-10 flex items-center justify-center text-gray-500 font-bold select-none text-xs">...</span>
+            <span className="w-8 h-11 flex items-center justify-center text-[#181310] font-bold select-none text-xs">...</span>
           )}
           <button
             onClick={() => handlePageSelect(totalPages)}
-            className={`w-10 h-10 flex items-center justify-center border transition cursor-pointer shadow-2xs text-sm font-sans font-medium ${
+            className={`w-11 h-11 flex items-center justify-center border transition cursor-pointer rounded-none text-sm font-sans font-bold select-none ${
               currentPage === totalPages
-                ? 'bg-[#2D2D2D] text-white border-[#2D2D2D] font-bold'
-                : 'bg-white text-[#2D2D2D] border-[#2D2D2D] hover:bg-gray-100'
+                ? 'bg-[#181310] text-white border-[#181310]'
+                : 'bg-white text-[#181310] border-[#181310] hover:bg-gray-100'
             }`}
           >
             {totalPages}
@@ -108,11 +107,11 @@ export const Pagination: React.FC<PaginationProps> = ({
       {currentPage < totalPages && (
         <button
           onClick={() => handlePageSelect(currentPage + 1)}
-          className="w-10 h-10 flex items-center justify-center bg-white border border-[#2D2D2D] text-[#2D2D2D] hover:bg-[#2D2D2D] hover:text-white transition cursor-pointer shadow-2xs text-sm font-sans"
+          className="w-11 h-11 flex items-center justify-center bg-white border border-[#181310] text-[#181310] hover:bg-gray-100 transition cursor-pointer rounded-none text-sm font-sans font-bold select-none"
           aria-label="Next Page"
           title="Next Page"
         >
-          <ArrowRight className="w-4 h-4" />
+          →
         </button>
       )}
     </div>

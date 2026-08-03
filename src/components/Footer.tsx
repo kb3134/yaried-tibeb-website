@@ -3,9 +3,10 @@ import { MapPin, Mail, Phone, Instagram, Facebook, Send, MessageSquare, ShieldCh
 
 interface FooterProps {
   onNavigate?: (tab: string) => void;
+  logoUrl?: string;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigate, logoUrl }) => {
   return (
     <footer className="bg-[#0D0A08] text-amber-50 border-t border-[#D4AF37]/30 pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -16,9 +17,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Brand Identity */}
           <div className="space-y-4">
             <div className="flex items-center gap-3 select-none">
-              <div className="w-9 h-9 bg-gradient-to-br from-[#FFFDF7] via-[#FAF5EA] to-[#F5EEDC] rounded-xl flex items-center justify-center border-2 border-[#D4AF37] shadow-sm shrink-0">
-                <Shield className="w-5 h-5 text-[#B58E22]" />
-              </div>
+              {logoUrl ? (
+                <img src={logoUrl} alt="Logo" className="w-10 h-10 object-contain rounded-xl border border-[#D4AF37] bg-white p-0.5 shrink-0 shadow-sm" />
+              ) : (
+                <div className="w-9 h-9 bg-gradient-to-br from-[#FFFDF7] via-[#FAF5EA] to-[#F5EEDC] rounded-xl flex items-center justify-center border-2 border-[#D4AF37] shadow-sm shrink-0">
+                  <Shield className="w-5 h-5 text-[#B58E22]" />
+                </div>
+              )}
               <div className="flex flex-col">
                 <div className="flex items-center gap-1.5">
                   <span className="font-serif text-xl font-bold tracking-wider text-white">YARED</span>

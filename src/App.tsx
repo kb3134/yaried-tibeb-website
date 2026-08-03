@@ -37,6 +37,7 @@ import { FollowUsSection } from './components/FollowUsSection';
 import { Toast } from './components/Toast';
 import { StudioStoreCatalog, isProductInCollection } from './components/StudioStoreCatalog';
 import { StudioGalleryPage } from './components/StudioGalleryPage';
+import { Pagination } from './components/Pagination';
 
 export default function App() {
   // Navigation & View State
@@ -52,6 +53,7 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<Category>('all');
   const [sortBy, setSortBy] = useState<string>('featured');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [currentPage, setCurrentPage] = useState<number>(1);
 
   // Data State
   const [products, setProducts] = useState<Product[]>([]);
@@ -190,6 +192,10 @@ export default function App() {
       fetchStudioImages();
     }
   }, [isAdminMode]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedCategory, sortBy, searchQuery]);
 
   const fetchContactMessages = async () => {
     try {
@@ -543,11 +549,9 @@ export default function App() {
 
   // Filter & Sort Products Logic
   const filteredProducts = products.filter(p => {
-    // STRICT SEPARATION: Exclude Studio products from the main retail catalog
-    const isStudioProduct = (p.studioCategory && p.studioCategory.trim() !== '') || 
-                           (p.collections && p.collections.includes('studio')) ||
-                           p.category === 'studio';
-    if (isStudioProduct) return false;
+    // Exclude only strict studio-only products from the main retail catalog
+    const isStudioOnly = p.category === 'studio' || (p.collections && p.collections.includes('studio-only'));
+    if (isStudioOnly) return false;
 
     if (!isProductInCollection(p, selectedCategory)) {
       return false;
@@ -567,6 +571,10 @@ export default function App() {
     if (sortBy === 'newest') return (b.isNewArrival ? 1 : 0) - (a.isNewArrival ? 1 : 0);
     return (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0);
   });
+
+  const itemsPerPage = 8;
+  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+  const paginatedProducts = filteredProducts.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
 
   // Cart Operations
   const handleAddToCart = (product: Product, size: string, color: string, customMeasurements?: any, qty: number = 1) => {
@@ -868,7 +876,7 @@ export default function App() {
       />
 
       {/* Main View Router - Constant Layout with Inline Sliding Page Views */}
-      <main className="flex-1 min-h-[70vh] relative overflow-hidden bg-[#1A1817] text-white">
+      <main className="flex-1 min-h-[70vh] relative overflow-hidden bg-white text-[#181310]">
         <AnimatePresence mode="wait">
           {isAdminMode ? (
             /* Executive Admin Workspace View (Slide) */
@@ -883,7 +891,8 @@ export default function App() {
               {!currentAdminUser ? (
                 <AdminLoginView
                   onLoginSuccess={handleAdminLoginSuccess}
-                  onBackToStorefront={() => handleAdminModeChange(false)}
+                  onBackToStore={() => handleAdminModeChange(false)}
+                  logoUrl={brandingImages.logoUrl}
                 />
               ) : (
                 <>
@@ -972,26 +981,35 @@ export default function App() {
                 {/* Product Cards Catalog Grid */}
                 <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                   {filteredProducts.length === 0 ? (
-                    <div className="text-center py-16 bg-[#231E1A] rounded-2xl border border-[#3D332A]/50 max-w-xl mx-auto px-6">
-                      <p className="font-serif text-lg text-[#E5D3AC] mb-2">No Products Available</p>
-                      <p className="text-xs text-[#A89885] max-w-md mx-auto">
+                    <div className="text-center py-16 bg-[#FAF8F5] rounded-2xl border border-[#E6D9C0] max-w-xl mx-auto px-6">
+                      <p className="font-serif text-lg text-[#1F1510] font-bold mb-2">No Products Available</p>
+                      <p className="text-xs text-gray-600 max-w-md mx-auto">
                         No garments are currently listed in this category. You can add new products anytime from the Admin Dashboard.
                       </p>
                     </div>
                   ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                      {filteredProducts.map((p) => (
-                        <ProductCard
-                          key={p.id}
-                          product={p}
-                          currency={currency}
-                          isWishlisted={wishlistProductIds.includes(p.id)}
-                          onToggleWishlist={handleToggleWishlist}
-                          onQuickView={setQuickViewProduct}
-                          onAddToCart={handleAddToCart}
-                        />
-                      ))}
-                    </div>
+                    <>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {paginatedProducts.map((p) => (
+                          <ProductCard
+                            key={p.id}
+                            product={p}
+                            currency={currency}
+                            isWishlisted={wishlistProductIds.includes(p.id)}
+                            onToggleWishlist={handleToggleWishlist}
+                            onQuickView={setQuickViewProduct}
+                            onAddToCart={handleAddToCart}
+                          />
+                        ))}
+                      </div>
+
+                      <Pagination
+                        currentPage={currentPage}
+                        totalPages={totalPages}
+                        onPageChange={setCurrentPage}
+                        className="mt-12"
+                      />
+                    </>
                   )}
                 </section>
               </div>
@@ -1203,14 +1221,17 @@ export default function App() {
       <FollowUsSection />
 
       {/* Footer */}
-      <Footer onNavigate={(tab) => {
-        if (tab === 'admin') {
-          handleAdminModeChange(true);
-        } else {
-          if (isAdminMode) handleAdminModeChange(false);
-          setActiveTab(tab);
-        }
-      }} />
+      <Footer 
+        logoUrl={brandingImages.logoUrl}
+        onNavigate={(tab) => {
+          if (tab === 'admin') {
+            handleAdminModeChange(true);
+          } else {
+            if (isAdminMode) handleAdminModeChange(false);
+            setActiveTab(tab);
+          }
+        }} 
+      />
 
     </div>
   );

@@ -105,9 +105,13 @@ export const Header: React.FC<HeaderProps> = ({
             }}
             className="cursor-pointer group flex items-center gap-2 select-none shrink transition transform hover:scale-[1.01] min-w-0"
           >
-            {/* Gold Shield Emblem Logo */}
+            {/* Brand Crest / Logo Image */}
             {logoUrl ? (
-              <img src={logoUrl} alt="Yared Tibeb Logo" className="h-8 sm:h-10 w-auto object-contain rounded-xl border-2 border-[#D4AF37] shrink-0 shadow-xs" />
+              <img 
+                src={logoUrl} 
+                alt="Yared Tibeb Logo" 
+                className="h-9 sm:h-11 w-auto max-w-[48px] sm:max-w-[56px] object-contain rounded-xl border border-[#D4AF37] shrink-0 shadow-sm bg-white p-0.5" 
+              />
             ) : (
               <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-[#FFFDF7] via-[#FAF5EA] to-[#F5EEDC] rounded-xl flex items-center justify-center border-2 border-[#D4AF37] shadow-sm shrink-0 group-hover:border-[#F5D77F] transition duration-300">
                 <Shield className="w-4 sm:w-5 h-4 sm:h-5 text-[#B58E22]" />

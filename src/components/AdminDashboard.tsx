@@ -751,49 +751,65 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               {/* Branding Image Inputs */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
                 
-                {/* 1. Brand Logo */}
+                {/* 1. Brand Logo Upload */}
                 <div className="bg-[#FAF6EC] border border-[#E5DFD3] rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="font-serif font-bold text-[#231B15] text-sm">Brand Crest / Logo Image</label>
-                    <span className="text-[10px] text-gray-500 font-mono">Header Crest</span>
+                    <label className="font-serif font-bold text-[#231B15] text-sm flex items-center gap-1.5">
+                      <Upload className="w-4 h-4 text-[#B8860B]" />
+                      <span>Upload Storefront Logo Image</span>
+                    </label>
+                    <span className="text-[10px] text-gray-500 font-mono">Header & Footer Branding</span>
                   </div>
                   <div className="flex gap-3 items-center">
-                    <div className="w-16 h-16 rounded-xl bg-[#231B15] border border-[#D4AF37]/50 overflow-hidden shrink-0 flex items-center justify-center p-1">
+                    <div className="w-16 h-16 rounded-2xl bg-white border-2 border-[#D4AF37] overflow-hidden shrink-0 flex items-center justify-center p-1 shadow-sm">
                       {bLogoUrl ? (
-                        <img src={bLogoUrl} alt="Logo" className="w-full h-full object-contain" />
+                        <img src={bLogoUrl} alt="Uploaded Logo Preview" className="w-full h-full object-contain rounded-xl" />
                       ) : (
-                        <span className="text-[10px] text-gray-400 font-mono text-center">Crest Icon</span>
+                        <Shield className="w-8 h-8 text-[#B58E22]" />
                       )}
                     </div>
                     <div className="flex-1 space-y-2">
+                      <div className="flex flex-wrap gap-2">
+                        <label className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#231B15] text-[#D4AF37] hover:bg-black rounded-lg cursor-pointer text-[11px] font-bold shadow-xs transition">
+                          <Upload className="w-3.5 h-3.5" />
+                          <span>Choose Logo Image File</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) => {
+                              if (e.target.files?.[0]) {
+                                handleFileUpload(e.target.files[0], (dataUrl) => {
+                                  setBLogoUrl(dataUrl);
+                                  autoSaveBranding({ logoUrl: dataUrl });
+                                });
+                              }
+                            }}
+                          />
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const defaultShieldLogo = '/src/assets/images/yared_shield_logo_1785752044753.jpg';
+                            setBLogoUrl(defaultShieldLogo);
+                            autoSaveBranding({ logoUrl: defaultShieldLogo });
+                          }}
+                          className="px-2.5 py-1.5 bg-amber-100 hover:bg-amber-200 border border-amber-300 text-[#231B15] rounded-lg text-[10px] font-bold transition cursor-pointer"
+                        >
+                          🛡️ Use Shield Logo
+                        </button>
+                      </div>
                       <input
                         type="text"
-                        placeholder="Image URL"
+                        placeholder="Or paste Logo Image URL..."
                         value={bLogoUrl}
                         onChange={(e) => {
                           const val = e.target.value;
                           setBLogoUrl(val);
                           autoSaveBranding({ logoUrl: val });
                         }}
-                        className="w-full p-2 bg-white border border-gray-300 rounded-lg text-[#231B15]"
+                        className="w-full p-2 bg-white border border-gray-300 rounded-lg text-[#231B15] text-[11px]"
                       />
-                      <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#231B15] text-[#D4AF37] hover:bg-black rounded-lg cursor-pointer text-[11px] font-bold">
-                        <Upload className="w-3.5 h-3.5" />
-                        <span>Upload Logo File</span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          className="hidden"
-                          onChange={(e) => {
-                            if (e.target.files?.[0]) {
-                              handleFileUpload(e.target.files[0], (dataUrl) => {
-                                setBLogoUrl(dataUrl);
-                                autoSaveBranding({ logoUrl: dataUrl });
-                              });
-                            }
-                          }}
-                        />
-                      </label>
                     </div>
                   </div>
                 </div>
